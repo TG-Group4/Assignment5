@@ -11,12 +11,12 @@ import { Salary } from '../models/Salary.js';
 export function salaryRoutes(ledger) {
   const router = Router();
 
-  // TODO: Respond with all salaries (200).
+  // Respond with all salaries (200).
   router.get('/', (req, res) => {
     res.json(ledger.findAll());
   });
 
-  // TODO: Respond with the salary with the given id (200), or 404 if not found.
+  // Respond with the salary with the given id (200), or 404 if not found.
   router.get('/:id', (req, res) => {
     const Salary = ledger.findById(req.params.id);
     if (!Salary) {
@@ -25,14 +25,14 @@ export function salaryRoutes(ledger) {
     res.json(Salary);
   });
 
-  // TODO: Build a Salary from the request body, add it to the ledger,
+  // Build a Salary from the request body, add it to the ledger,
   //       and respond with the saved salary (201).
   router.post('/', (req, res) => {
     const Salary = ledger.add(toSalary(req.body));
     res.status(201).json(Salary);
   });
 
-  // TODO: Build a Salary from the request body, update the salary with
+  // Build a Salary from the request body, update the salary with
   //       the given id, and respond with it (200), or 404 if not found.
   router.put('/:id', (req, res) => {
     const Salary = ledger.update(req.params.id, toSalary(req.body));
@@ -42,7 +42,7 @@ export function salaryRoutes(ledger) {
     res.json(Salary);
   });
 
-  // TODO: Delete the salary with the given id and respond with 204,
+  // Delete the salary with the given id and respond with 204,
   //       or 404 if not found.
   router.delete('/:id', (req, res) => {
     if (!ledger.delete(req.params.id)) {

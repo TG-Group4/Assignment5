@@ -1,3 +1,5 @@
+
+
 /**
  * Calculates totals across all expenses and salaries.
  */
@@ -22,6 +24,6 @@ export class SummaryService {
     //       and the overall total of all expenses.
     // TODO: Calculate savings as total salary minus total expenses.
     // TODO: Round every total to 2 decimal places.
-    return { salary: 0, basic: 0, extra: 0, total: 0, savings: 0 };
+    return {salary: 10, basic: 0, extra: 0, total: 0, savings: 0 };
   }
 }
